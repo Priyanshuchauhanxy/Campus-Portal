@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Create Event - Campus Connect</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #343a40;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="navbar">
+
+    <div>
+        Campus Connect
+    </div>
+
+    <div>
+        <a th:href="@{/student/dashboard}">
+            Dashboard
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a th:href="@{/student/logout}">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <h2>Create Campus Event</h2>
+
+
+    <form th:action="@{/events/create}"
+          th:object="${event}"
+          method="post">
+
+
+        <!-- TITLE -->
+
+        <label>Event Title</label>
+
+        <input type="text"
+               th:field="*{title}"
+               placeholder="Enter event title">
+
+
+        <div class="error"
+             th:if="${#fields.hasErrors('title')}"
+             th:errors="*{title}">
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <label>Description</label>
+
+        <textarea th:field="*{description}"
+                  placeholder="Enter event description">
+        </textarea>
+
+
+        <div class="error"
+             th:if="${#fields.hasErrors('description')}"
+             th:errors="*{description}">
+        </div>
+
+
+        <!-- DATE -->
+
+        <label>Event Date</label>
+
+        <input type="date"
+               th:field="*{eventDate}">
+
+
+        <div class="error"
+             th:if="${#fields.hasErrors('eventDate')}"
+             th:errors="*{eventDate}">
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <label>Location</label>
+
+        <input type="text"
+               th:field="*{location}"
+               placeholder="Enter event location">
+
+
+        <div class="error"
+             th:if="${#fields.hasErrors('location')}"
+             th:errors="*{location}">
+        </div>
+
+
+        <button type="submit">
+            Create Event
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

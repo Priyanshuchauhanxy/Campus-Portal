@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Dashboard - Campus Connect</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+        }
+
+        .navbar {
+            background: #343a40;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .event-card h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+
+        .event-date {
+            font-weight: bold;
+        }
+
+        .create-button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .create-button:hover {
+            background: #1e7e34;
+        }
+
+        .logout {
+            background: #dc3545;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .no-events {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div>
+        <strong>Campus Connect</strong>
+    </div>
+
+    <div>
+
+        <span th:text="${student.sname}">
+            Student
+        </span>
+
+        &nbsp; | &nbsp;
+
+        <a th:href="@{/student/logout}"
+           class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2>
+            Welcome,
+            <span th:text="${student.sname}">
+                Student
+            </span>
+        </h2>
+
+        <p>
+            Email:
+            <span th:text="${student.email}">
+                email
+            </span>
+        </p>
+
+        <p>
+            Course:
+            <span th:text="${student.Course}">
+                Course
+            </span>
+        </p>
+
+    </div>
+
+
+    <!-- CREATE EVENT -->
+
+    <a th:href="@{/events/new}"
+       class="create-button">
+
+        + Create Event
+
+    </a>
+
+
+    <h2>
+        Upcoming Campus Events
+    </h2>
+
+
+    <!-- EVENTS -->
+
+    <div class="events-grid"
+         th:if="${not #lists.isEmpty(events)}">
+
+
+        <!-- THYMELEAF LOOP -->
+
+        <div class="event-card"
+             th:each="event : ${events}">
+
+
+            <h3
+                th:text="${event.title}">
+                Event Title
+            </h3>
+
+
+            <p>
+
+                <strong>Description:</strong>
+
+                <span th:text="${event.description}">
+                    Description
+                </span>
+
+            </p>
+
+
+            <p class="event-date">
+
+                Date:
+
+                <span th:text="${event.eventDate}">
+                    2026-09-01
+                </span>
+
+            </p>
+
+
+            <p>
+
+                Location:
+
+                <span th:text="${event.location}">
+                    Auditorium
+                </span>
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- NO EVENTS -->
+
+    <div class="no-events"
+         th:if="${#lists.isEmpty(events)}">
+
+        <h3>
+            No upcoming events
+        </h3>
+
+        <p>
+            There are currently no upcoming campus events.
+        </p>
+
+    </div>
+
+
+</div>
+
+</body>
+</html>
